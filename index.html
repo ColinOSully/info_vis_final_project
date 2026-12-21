@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>臺北市交通事故時間型態</title>
+<meta name="claude:search" content="以 D3.js 製作的互動式網頁，呈現 2023 至 2025 年臺北市死傷交通事故。行政區地圖與十二張每小時折線圖、星期與時段熱度圖、各月折線圖互相連動。使用者可以選擇年度、拖曳選取時段、將地圖切換為熱區，並在所有圖表中追蹤同一個行政區。Taipei traffic crash dashboard, linked views, small multiples.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Noto+Sans+TC:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>一到放假日，內湖區的交通事故少了將近一半，萬華區卻減少不到兩成</h1>
+  <p>臺北市各行政區的事故時間型態，在上班日與放假日之間有什麼不同？資料為 2023–2025 年死傷事故。</p>
+</header>
+
+<form class="controls" aria-label="圖表控制項">
+  <fieldset id="year"><legend>年度</legend></fieldset>
+  <fieldset id="hours"><legend>時段</legend></fieldset>
+  <fieldset id="mapMode"><legend>地圖</legend></fieldset>
+  <fieldset id="scale"><legend>折線圖</legend></fieldset>
+</form>
+
+<main>
+  <section class="mapView" aria-labelledby="mapTitle">
+    <h2 id="mapTitle"></h2>
+    <p id="mapNote" class="note"></p>
+    <div id="map"></div>
+    <div id="legend"></div>
+    <p id="readout" aria-live="polite" aria-atomic="true"></p>
+  </section>
+
+  <div class="right">
+  <section class="multiples" aria-labelledby="multTitle">
+    <h2 id="multTitle">各行政區每小時事故件數</h2>
+    <p class="note"><span class="key work"></span>上班日 <span class="key off"></span>放假日（週末或國定假日）。<span id="scaleNote"></span></p>
+    <div id="panels"></div>
+    <p id="noise" class="note"></p>
+  </section>
+
+  <div class="details">
+    <section class="detail" aria-labelledby="heatTitle">
+      <h2 id="heatTitle"></h2>
+      <p id="heatNote" class="note"></p>
+      <div id="heatmap"></div>
+      <p id="heatLegend" class="note"></p>
+    </section>
+    <section class="detail" aria-labelledby="monthTitle">
+      <h2 id="monthTitle"></h2>
+      <p id="monthNote" class="note"></p>
+      <div id="months"></div>
+    </section>
+  </div>
+  </div>
+</main>
+
+<details>
+  <summary>以表格顯示數據：<span id="tableWhat"></span></summary>
+  <div class="scroll"><table id="table"></table></div>
+</details>
+
+<footer>
+  <p><b>如何解讀。</b>所有數值都是平均每日件數，因此 747 個上班日與 349 個放假日可以公平比較。補班的週六算作上班日。熱度圖依星期分組，國定假日計入當天所屬的星期。資料未依車流量調整，只能說明事故何時發生，不能代表道路的危險程度。</p>
+  <p><b>資料來源。</b>事故資料：臺北市政府警察局交通警察大隊，取自政府資料開放平臺（data.gov.tw）。行政區界：內政部，經 taiwan-atlas 取得。使用 D3.js 與 d3-hexbin 製作。</p>
+  <p><b>AI 使用說明。</b>資料清理、設計建議、程式碼與中文翻譯皆由 Claude（Anthropic）協助產生，詳見專案資料夾中的 AI_USE.md。</p>
+</footer>
+
+<div id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-hexbin@0.2.2/build/d3-hexbin.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
